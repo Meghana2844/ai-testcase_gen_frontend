@@ -1,8 +1,8 @@
 export default function Home() {
   return (
-    <main className="h-screen flex">
+    <main className="h-screen flex p-12">
       
-      <section className="flex-1 bg-white flex items-center justify-center p-9">
+      <section className="flex-1 bg-white flex items-center p-9">
         <div className="max-w-xl">
           <h1 className="text-5xl font-bold text-mauve-500">
             Outlier&lt;/&gt;
@@ -15,6 +15,7 @@ export default function Home() {
             cases and rare execution paths. It helps developers strengthen logic, improve reliability,
              and ensure software performs correctly under extreme and unexpected scenarios.
           </p>
+         
         </div>
       </section>
 
