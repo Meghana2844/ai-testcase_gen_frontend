@@ -9,7 +9,7 @@ export default function About() {
         style={{ backgroundImage: "url('/nueve_bg.jpeg')" }}
       />
 
-      <div className="z-10 backdrop-blur-md p-10 rounded-xl max-w-2xl">
+      <div className="z-10 backdrop-blur-md ml-8 rounded-xl max-w-2xl">
         <p className="text-mauve-700 text-5xl font-bold ml-4 mt-10 leading-tight">
           Intelligent  
           <br />
@@ -26,6 +26,15 @@ export default function About() {
           developers can build resilient applications that perform reliably
           under real-world complexity.
         </p>
+        <div className="ml-4 mt-8 flex gap-4">
+  <button className="bg-mauve-600 text-white px-6 py-3 rounded-lg hover:bg-mauve-700 transition">
+    Try Analyzer
+  </button>
+  <button className="border border-mauve-600 text-mauve-700 px-6 py-3 rounded-lg hover:bg-mauve-50 transition">
+    View Demo
+  </button>
+</div>
+
       </div>
 
     </main>
