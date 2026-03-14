@@ -11,17 +11,18 @@ export default function Home() {
             Discover edge cases before they break your code.
           </h2>
           <p className="text-lg text-gray-600">
-            Outlier is an intelligent platform that analyzes code snippets to detect hidden edge 
-            cases and rare execution paths. It helps developers strengthen logic, improve reliability,
-             and ensure software performs correctly under extreme and unexpected scenarios.
+            A VS Code extension that inspects your code and generates edge test cases instantly. 
+Test boundaries, uncover rare inputs, and strengthen your logic directly inside your development workflow.
           </p>
          
         </div>
       </section>
 
       {/* Right Half — For Image / Illustration */}
-      <section className="flex-1 bg-gray-100 flex items-center justify-center">
-        <p className="text-gray-400">Image / Illustration Here</p>
+      <section className="flex-1 bg-gray-100 flex items-center justify-center w-full">
+      <video className="h-[100%] w-[100%]" controls autoPlay loop muted>
+      <source src="\Screen Recording 2026-03-13 172848.mp4" type="video/mp4" />
+    </video>
       </section>
 
     </main>
