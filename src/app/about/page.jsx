@@ -1,6 +1,11 @@
 "use client"
+
+import Navbar from "../../../components/Navbar";
+
 export default function About() {
   return (
+   
+   
     <main className="relative h-screen flex items-center">
       
       
@@ -38,5 +43,6 @@ export default function About() {
       </div>
 
     </main>
+     
   );
 }

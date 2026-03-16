@@ -1,3 +1,4 @@
+import Link from "next/link";
 export default function Home() {
   return (
     <main className="h-screen flex p-12">
@@ -14,13 +15,24 @@ export default function Home() {
             A VS Code extension that inspects your code and generates edge test cases instantly. 
 Test boundaries, uncover rare inputs, and strengthen your logic directly inside your development workflow.
           </p>
+          <div className="flex gap-4 mt-4">
+    <button className="bg-mauve-600 text-white px-6 py-3 rounded-lg">
+      Install Extension
+    </button>
+
+    <Link href='/playground'>
+    <button className="border border-mauve-600 text-mauve-600 px-6 py-3 rounded-lg hover:cursor-pointer">
+      Try Playground
+    </button>
+    </Link>
+  </div>
          
         </div>
       </section>
 
       {/* Right Half — For Image / Illustration */}
       <section className="flex-1 bg-gray-100 flex items-center justify-center w-full">
-      <video className="h-[100%] w-[100%]" controls autoPlay loop muted>
+      <video className="h-[100%] w-[100%]" autoPlay loop muted>
       <source src="\Screen Recording 2026-03-13 172848.mp4" type="video/mp4" />
     </video>
       </section>
