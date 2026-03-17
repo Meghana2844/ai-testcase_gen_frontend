@@ -5,7 +5,8 @@ import Navbar from "../../../components/Navbar";
 export default function About() {
   return (
    
-   
+   <>
+   <Navbar />
     <main className="relative h-screen flex items-center">
       
       
@@ -43,6 +44,6 @@ export default function About() {
       </div>
 
     </main>
-     
+     </>
   );
 }

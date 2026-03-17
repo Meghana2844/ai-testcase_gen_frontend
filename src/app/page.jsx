@@ -1,6 +1,9 @@
 import Link from "next/link";
+import Navbar from "../../components/Navbar";
 export default function Home() {
   return (
+    <>
+    <Navbar />
     <main className="h-screen flex p-12">
       
       <section className="flex-1 bg-white flex items-center p-9">
@@ -30,7 +33,7 @@ Test boundaries, uncover rare inputs, and strengthen your logic directly inside 
         </div>
       </section>
 
-      {/* Right Half — For Image / Illustration */}
+     
       <section className="flex-1 bg-gray-100 flex items-center justify-center w-full">
       <video className="h-[100%] w-[100%]" autoPlay loop muted>
       <source src="\Screen Recording 2026-03-13 172848.mp4" type="video/mp4" />
@@ -38,5 +41,6 @@ Test boundaries, uncover rare inputs, and strengthen your logic directly inside 
       </section>
 
     </main>
+    </>
   );
 }

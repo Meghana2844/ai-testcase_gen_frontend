@@ -1,7 +1,11 @@
 "use client"
 
+import Navbar from "../../../components/Navbar"
+
 export default function Contact() {
   return (
+    <>
+    <Navbar />
     <main className="min-h-screen bg-gray-50 flex items-center justify-center px-6 py-16">
       
       <div className="max-w-6xl w-full grid md:grid-cols-2 gap-12 bg-white shadow-lg rounded-2xl p-10">
@@ -72,5 +76,6 @@ export default function Contact() {
       </div>
 
     </main>
+    </>
   )
 }
