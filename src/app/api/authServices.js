@@ -29,3 +29,13 @@ export const signupUser = async (email, username, password) => {
     throw errorData || new Error("Signup failed. Please try again.");
   }
 };
+
+export const getMyProfile = async () => {
+  try {
+    const response = await api.get('auth/users/me/');
+    return response.data; 
+  } catch (error) {
+    const msg = error.response?.data?.detail || "Could not fetch profile.";
+    throw new Error(msg);
+  }
+};

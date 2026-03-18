@@ -14,6 +14,12 @@ const SignupPage = () => {
   const handleSignup = async (e) => {
     e.preventDefault();
     setErrors({});
+  const emailRegex = /^[a-zA-Z][a-zA-Z0-9._%+-]*@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+  if (!emailRegex.test(formData.email)) {
+    setErrors({ email: ["Email must start with a letter and be valid."] });
+    return; 
+  }
 
     if (formData.password !== formData.confirmPassword) {
       setErrors({ password: ["Passwords do not match"] });
@@ -22,10 +28,8 @@ const SignupPage = () => {
 
     try {
       await signupUser(formData.email, formData.username, formData.password);
-      alert("Account created! Please log in.");
       window.location.href = '/login';
     } catch (err) {
-      // Map backend errors to the state
       setErrors(typeof err === 'object' ? err : { general: err.message });
     }
   };
