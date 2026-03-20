@@ -6,6 +6,7 @@ export const createSourceCode = async (data) => {
     return response.data;
   } catch (error) {
     console.error("Error in createSourceCode:", error);
+    console.log("ERROR DATA:", error.response?.data);
     throw error;
   }
 };
