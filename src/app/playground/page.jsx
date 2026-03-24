@@ -10,6 +10,7 @@ export default function Page() {
   const [language, setLanguage] = useState("python");
   const [output, setOutput] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [selectedHistory, setSelectedHistory] = useState([]);
 
   const generateEdgeCases = async () => {
     setLoading(true);
@@ -107,6 +108,14 @@ export default function Page() {
             )}
           </div>
         </section>
+        <section className="w-80 border-l border-gray-700 pt-22 overflow-auto">
+            <h2 className="font-semibold mb-4">History</h2>
+
+  
+              <p className="text-gray-500 text-sm">No history yet</p>
+  
+   
+</section>
       </div>
     </>
   );

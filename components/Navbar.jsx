@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getMyProfile } from "../src/app/api/authServices";
+import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
+
 export default function Navbar({bgcolor = "bg-white"}) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -34,9 +36,9 @@ export default function Navbar({bgcolor = "bg-white"}) {
 
         
         <div className={(bgcolor=="bg-white") ? "text-slate-500" : "text-white" }>
-          <Link className="mx-4" href="/">Home</Link>  
-          <Link className="mx-4" href="/about">About</Link> 
-          <Link className="mx-4" href="/contact">Contact</Link>
+          <Link className="mx-4 hover:text-mauve-700 hover:font-bold transition" href="/">Home</Link>  
+          <Link className="mx-4 hover:text-mauve-700 hover:font-bold" href="/about">About</Link> 
+          <Link className="mx-4 hover:text-mauve-700 hover:font-bold" href="/contact">Contact</Link>
         </div>
 
        
@@ -46,30 +48,38 @@ export default function Navbar({bgcolor = "bg-white"}) {
           
         </Link>
         <div className={(bgcolor=="bg-white") ? "text-slate-500" : "text-white flex justify-between" }>
-          <Link className="mx-4 items-center align-center" href="/docs">Docs</Link>  
-          <Link className="mx-4" href="/playground">Playground</Link>
+          <Link className="mx-4 items-center align-center hover:text-mauve-700 hover:font-bold" href="/docs">Docs</Link>  
+          <Link className="mx-4 hover:text-mauve-700 hover:font-bold" href="/playground">Playground</Link>
         </div>
         </div>
         { (user != null) ? (
           <div className="relative-group flex items-center">
-            <button  
-            className="w-10 h-10 rounded-full bg-[#9d8189] text-white flex items-center max-sm:hidden justify-center font-bold">
+            <Menu as="div" className="relative inline">
+            <MenuButton  
+            className="w-10 h-10 rounded-full bg-[#9d8189] text-white flex items-center max-sm:hidden justify-center font-bold cursor-pointer">
                 {user.username[0].toUpperCase()}
-                    </button>
-                    <div className="absolute top-full right-0 h-3 w-full"></div>
-             <div className="absolute right-0 mt-2 w-32 bg-white shadow-lg rounded-lg opacity-0 group-hover:opacity-100 transition duration-200 z-50">
-      <button
-        onClick={() => {
-          localStorage.removeItem("access_token");
-          localStorage.removeItem("refresh_token");
-          window.location.reload(); 
-        }}
-        className="block w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-gray-100 rounded-lg"
+                
+                    </MenuButton>
+                    <MenuItems
+        transition
+        className="absolute right-0 z-10 mt-2 w-24 origin-top-right rounded-md bg-gray-800 outline-1 -outline-offset-1 outline-white/10 transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
       >
-        Logout
-      </button>
-    </div>
-    </div>
+        <div className="py-1">
+          <MenuItem>
+              <button
+              onClick={() => {
+            localStorage.clear();
+            window.location.reload();
+          }}
+                className="block px-4 py-2 text-left text-sm text-gray-300 data-focus:bg-white/5 data-focus:text-white data-focus:outline-hidden"
+              >
+                Logout
+              </button>
+              </MenuItem>
+              </div>
+      </MenuItems>
+    </Menu>
+                   </div>
           ) : (
           <Link href ="/login"
           className="bg-mauve-600 hover:bg-mauve-500 text-white font-bold py-2 px-4 rounded-xl">
