@@ -38,3 +38,36 @@ export const getMyProfile = async () => {
     throw new Error(msg);
   }
 };
+
+
+export const sendOTP = async (email) => {
+  try {
+    const response = await api.post(
+      "auth/password-reset/send-otp/",
+      { email }
+    );
+
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { error: "Something went wrong" };
+  }
+};
+
+
+
+export const verifyOTP = async (email, otp, password) => {
+  try {
+    const response = await api.post(
+      "auth/password-reset/verify-otp/",
+      {
+        email,
+        otp,
+        password,
+      }
+    );
+
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { error: "Something went wrong" };
+  }
+};

@@ -44,7 +44,7 @@ export default function Navbar({bgcolor = "bg-white"}) {
        
       <Link  href ="/" className=" text-black  flex items-center justify-center">
           <Image src="/quality-assurance.png" alt="Logo" width={30} height={30} />
-          <h1 className={` ${(bgcolor=="bg-white") ? " text-mauve-700  hover:text-mauve-400" : " text-mauve-400  hover:text-mauve-200" }  text-3xl font-bold`}>Outlier</h1>
+          <h1 className={` ${(bgcolor=="bg-white") ? " text-mauve-700  hover:text-mauve-400" : " text-mauve-400  hover:text-mauve-200" }  text-3xl font-bold`}>EdgeLab</h1>
           
         </Link>
         <div className={(bgcolor=="bg-white") ? "text-slate-500" : "text-white flex justify-between" }>

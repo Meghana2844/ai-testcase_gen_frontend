@@ -55,7 +55,14 @@ const LoginPage = () => {
               required
             />
           </div>
-
+        <div className="text-right mt-2">
+  <a
+    href="/forgetpassword"
+    className="text-sm text-[#9d8189] hover:underline"
+  >
+    Forgot Password?
+  </a>
+</div>
           <button
             type="submit"
             className="w-full bg-[#9d8189] hover:bg-[#8a7077] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg shadow-mauve-200"

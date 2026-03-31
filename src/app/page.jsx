@@ -10,7 +10,7 @@ export default function Home() {
       <section className="flex-1 bg-white flex items-center p-9">
         <div className="max-w-xl">
           <h1 className="text-5xl font-bold text-mauve-500">
-            Outlier&lt;/&gt;
+            EdgeLab &lt;/&gt;
           </h1>
           <h2 className="text-4xl font-semibold mb-4 text-gray-800">
             Discover edge cases before they break your code.
