@@ -65,7 +65,7 @@ export default function Contact() {
 
             <div className="space-y-4 text-gray-700">
               <p>
-                Email:
+                Email:{' '}
                 <a className="hover:text-blue-600" href="mailto:support@outlier.dev">
                   support@outlier.dev
                 </a>
@@ -79,8 +79,9 @@ export default function Contact() {
           <form onSubmit={handleSubmit} className="space-y-6">
             
             <div>
-              <label className="block mb-2 text-sm font-medium">Name</label>
+              <label htmlFor="name" className="block mb-2 text-sm font-medium">Name</label>
               <input
+                id="name"
                 type="text"
                 name="name"
                 value={formData.name}
@@ -91,8 +92,9 @@ export default function Contact() {
             </div>
 
             <div>
-              <label className="block mb-2 text-sm font-medium">Email</label>
+              <label htmlFor="email" className="block mb-2 text-sm font-medium">Email</label>
               <input
+                id="email"
                 type="email"
                 name="email"
                 value={formData.email}
@@ -103,8 +105,9 @@ export default function Contact() {
             </div>
 
             <div>
-              <label className="block mb-2 text-sm font-medium">Message</label>
+              <label htmlFor="message" className="block mb-2 text-sm font-medium">Message</label>
               <textarea
+                id="message"
                 rows="4"
                 name="message"
                 value={formData.message}

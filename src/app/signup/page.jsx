@@ -28,7 +28,7 @@ const SignupPage = () => {
 
     try {
       await signupUser(formData.email, formData.username, formData.password);
-      window.location.href = '/login';
+      globalThis.location.href = '/login';
     } catch (err) {
       setErrors(typeof err === 'object' ? err : { general: err.message });
     }
@@ -42,8 +42,9 @@ const SignupPage = () => {
 
         <form onSubmit={handleSignup} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[#8a7077] mb-1">Username</label>
+            <label htmlFor="username" className="block text-sm font-medium text-[#8a7077] mb-1">Username</label>
             <input
+              id="username"
               type="text"
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#9d8189] focus:outline-none"
               placeholder="johndoe"
@@ -54,8 +55,9 @@ const SignupPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#8a7077] mb-1">Email Address</label>
+            <label htmlFor="email" className="block text-sm font-medium text-[#8a7077] mb-1">Email Address</label>
             <input
+              id="email"
               type="email"
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#9d8189] focus:outline-none"
               placeholder="name@company.com"
@@ -66,8 +68,9 @@ const SignupPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#8a7077] mb-1">Password</label>
+            <label htmlFor="password" className="block text-sm font-medium text-[#8a7077] mb-1">Password</label>
             <input
+              id="password"
               type="password"
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#9d8189] focus:outline-none"
               placeholder="••••••••"
@@ -77,8 +80,9 @@ const SignupPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#8a7077] mb-1">Confirm Password</label>
+            <label htmlFor="confirmPassword" className="block text-sm font-medium text-[#8a7077] mb-1">Confirm Password</label>
             <input
+              id="confirmPassword"
               type="password"
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#9d8189] focus:outline-none"
               placeholder="••••••••"

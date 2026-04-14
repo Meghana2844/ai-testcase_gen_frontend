@@ -4,26 +4,18 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getMyProfile } from "../src/app/api/authServices";
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
+import PropTypes from 'prop-types';
 
-export default function Navbar({bgcolor = "bg-white"}) {
+export default function Navbar({ bgcolor = "bg-white" }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [open, setOpen] = useState(false);
   useEffect(() => {
     const initAuth = async () => {
       const token = localStorage.getItem("access_token");
       
       if (token) {
-        try {
-          const userData = await getMyProfile();
-          setUser(userData);
-        } catch (err) {
-          console.error("Session invalid");
-          localStorage.removeItem("access_token");
-          localStorage.removeItem("refresh_token");
-        }
+        const userData = await getMyProfile();
+        setUser(userData);
       }
-      setLoading(false); 
     };
 
     initAuth();
@@ -52,7 +44,7 @@ export default function Navbar({bgcolor = "bg-white"}) {
           <Link className="mx-4 hover:text-mauve-700 hover:font-bold" href="/playground">Playground</Link>
         </div>
         </div>
-        { (user != null) ? (
+        { user ? (
           <div className="relative-group flex items-center">
             <Menu as="div" className="relative inline">
             <MenuButton  
@@ -69,7 +61,7 @@ export default function Navbar({bgcolor = "bg-white"}) {
               <button
               onClick={() => {
             localStorage.clear();
-            window.location.reload();
+            globalThis.location.reload();
           }}
                 className="block px-4 py-2 text-left text-sm text-gray-300 data-focus:bg-white/5 data-focus:text-white data-focus:outline-hidden"
               >
@@ -92,3 +84,7 @@ export default function Navbar({bgcolor = "bg-white"}) {
     </div>
   );
 }
+
+Navbar.propTypes = {
+  bgcolor: PropTypes.string,
+};

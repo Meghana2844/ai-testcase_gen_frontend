@@ -11,15 +11,15 @@ export default function Page() {
   const [output, setOutput] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  const [history, setHistory] = useState([]); // ✅ history state
-  const [selectedHistory, setSelectedHistory] = useState(null);
+  const [history, setHistory] = useState([]);
+
   const [showHistory, setShowHistory] = useState(false);
 
-  // ✅ Fetch history on load
+  
   useEffect(() => {
     const fetchHistory = async () => {
       try {
-        const data = await getHistory();
+        const data = await getHistory();  
         setHistory(data || []);
       } catch (err) {
         console.error(err);
@@ -30,7 +30,7 @@ export default function Page() {
     fetchHistory();
   }, []);
 
-  // ✅ Generate + refresh history
+  
   const generateEdgeCases = async () => {
     setLoading(true);
 
@@ -42,20 +42,18 @@ export default function Page() {
 
       setOutput(data.test_cases || []);
 
-      // 🔥 refresh history after generation
+      
       const updatedHistory = await getHistory();
       setHistory(updatedHistory || []);
 
-    } catch (err) {
+    } catch {
       setOutput("Error generating edge cases");
     }
 
     setLoading(false);
   };
 
-  const copyOutput = () => {
-    navigator.clipboard.writeText(JSON.stringify(output, null, 2));
-  };
+ 
 
   return (
     <>
@@ -118,52 +116,50 @@ export default function Page() {
     <div className="space-y-4">
 
       {Array.isArray(output) ? (
-        output.map((testcase, index) => (
-          <div
-            key={index}
-            className="bg-gray-900 border border-gray-700 rounded-xl p-4 shadow-md hover:shadow-lg transition"
-          >
-            {/* Title + Severity */}
-            <div className="flex justify-between items-center mb-2">
-              <h3 className="font-semibold text-white">
-                {testcase.test_title}
-              </h3>
+        output.map((testcase) => {
+          let severityClass = "bg-green-600";
+          if (testcase.severity_level === "high") {
+            severityClass = "bg-red-600";
+          } else if (testcase.severity_level === "medium") {
+            severityClass = "bg-yellow-500 text-black";
+          }
 
-              <span
-                className={`text-xs px-2 py-1 rounded-full ${
-                  testcase.severity_level === "high"
-                    ? "bg-red-600"
-                    : testcase.severity_level === "medium"
-                    ? "bg-yellow-500 text-black"
-                    : "bg-green-600"
-                }`}
-              >
-                {testcase.severity_level}
-              </span>
-            </div>
+          return (
+            <div
+              key={testcase.test_title || testcase.test_input}
+              className="bg-gray-900 border border-gray-700 rounded-xl p-4 shadow-md hover:shadow-lg transition"
+            >
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="font-semibold text-white">
+                  {testcase.test_title}
+                </h3>
 
-            {/* Description */}
-            <p className="text-sm text-gray-300 mb-3">
-              {testcase.test_description}
-            </p>
+                <span
+                  className={`text-xs px-2 py-1 rounded-full ${severityClass}`}>
+                  {testcase.severity_level}
+                </span>
+              </div>
 
-            {/* Input */}
-            <div className="mb-2">
-              <p className="text-xs text-gray-400 mb-1">Input</p>
-              <div className="bg-black text-green-400 p-2 rounded text-sm font-mono overflow-x-auto">
-                {testcase.test_input || "N/A"}
+              <p className="text-sm text-gray-300 mb-3">
+                {testcase.test_description}
+              </p>
+
+              <div className="mb-2">
+                <p className="text-xs text-gray-400 mb-1">Input</p>
+                <div className="bg-black text-green-400 p-2 rounded text-sm font-mono overflow-x-auto">
+                  {testcase.test_input || "N/A"}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs text-gray-400 mb-1">Expected Output</p>
+                <div className="bg-black text-blue-400 p-2 rounded text-sm font-mono overflow-x-auto">
+                  {testcase.expected_output || "N/A"}
+                </div>
               </div>
             </div>
-
-            {/* Expected Output */}
-            <div>
-              <p className="text-xs text-gray-400 mb-1">Expected Output</p>
-              <div className="bg-black text-blue-400 p-2 rounded text-sm font-mono overflow-x-auto">
-                {testcase.expected_output || "N/A"}
-              </div>
-            </div>
-          </div>
-        ))
+          );
+        })
       ) : (
         <div className="bg-red-900 text-red-300 p-4 rounded-lg">
           {output}

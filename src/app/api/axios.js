@@ -29,7 +29,7 @@ api.interceptors.response.use(
       try {
         const refreshToken = localStorage.getItem("refresh_token");
 
-        // 🔁 Get new access token
+        
         const res = await axios.post(
           "http://127.0.0.1:8000/api/v1/auth/token/refresh/",
           {
@@ -43,16 +43,15 @@ api.interceptors.response.use(
         originalRequest.headers.Authorization = `Bearer ${res.data.access}`;
         return api(originalRequest);
 
-      } catch (err) {
-        
+      } catch {
         localStorage.removeItem("access_token");
         localStorage.removeItem("refresh_token");
 
-        window.location.href = "/login"; 
+        globalThis.location.href = "/login"; 
       }
     }
 
-    return Promise.reject(error);
+    throw error;
   }
 );
 

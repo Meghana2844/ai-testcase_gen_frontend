@@ -13,7 +13,7 @@ const LoginPage = () => {
     setError('');
     try {
       await loginUser(email, password);
-      window.location.href = '/';
+      globalThis.location.href = '/';
     } catch (err) {
       setError(err.message);
     }
@@ -33,8 +33,9 @@ const LoginPage = () => {
 
         <form onSubmit={handleLogin} className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-[#8a7077] mb-2">Email Address</label>
+            <label htmlFor="email" className="block text-sm font-medium text-[#8a7077] mb-2">Email Address</label>
             <input
+              id="email"
               type="email"
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#9d8189] focus:border-transparent transition"
               placeholder="name@company.com"
@@ -45,8 +46,9 @@ const LoginPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#8a7077] mb-2">Password</label>
+            <label htmlFor="password" className="block text-sm font-medium text-[#8a7077] mb-2">Password</label>
             <input
+              id="password"
               type="password"
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#9d8189] focus:border-transparent transition"
               placeholder="••••••••"

@@ -17,11 +17,11 @@ export default function ResetPasswordPage() {
   useEffect(() => {
     const storedEmail = localStorage.getItem("reset_email");
 
-    if (!storedEmail) {
-      router.replace("/forgetpassword");
-    } else {
+    if (storedEmail) {
       setEmail(storedEmail);
       setLoading(false);
+    } else {
+      router.replace("/forgetpassword");
     }
   }, [router]);
 

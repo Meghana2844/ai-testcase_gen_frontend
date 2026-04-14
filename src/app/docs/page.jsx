@@ -82,7 +82,7 @@ export default function DocsPage() {
                 <span className="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center shrink-0">3</span>
                 <div>
                   <p className="font-semibold">Generate & Review</p>
-                  <p className="text-sm text-gray-500">Right-click and select <span className="text-blue-400 font-mono">EdgeLab: Generate Tests</span>.</p>
+                  <p className="text-sm text-gray-500">Right-click and select <span className="text-blue-400 font-mono">Generate Edge Test cases</span>.</p>
                 </div>
               </div>
             </div>

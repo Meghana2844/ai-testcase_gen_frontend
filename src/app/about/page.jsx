@@ -1,6 +1,7 @@
 "use client"
 
 import Navbar from "../../../components/Navbar";
+import Link from "next/link";
 
 export default function About() {
   return (
@@ -19,6 +20,7 @@ export default function About() {
         <p className="text-mauve-700 text-5xl font-bold ml-4 mt-10 leading-tight">
           Intelligent  
           <br />
+          
           edge-case detection for
           <br />
          stronger and more reliable code.
@@ -33,12 +35,12 @@ export default function About() {
           under real-world complexity.
         </p>
         <div className="ml-4 mt-8 flex gap-4">
+          <Link href='/playground'>
   <button className="bg-mauve-600 text-white px-6 py-3 rounded-lg hover:bg-mauve-700 transition">
     Try Analyzer
   </button>
-  <button className="border border-mauve-600 text-mauve-700 px-6 py-3 rounded-lg hover:bg-mauve-50 transition">
-    View Demo
-  </button>
+  </Link>
+  
 </div>
 
       </div>

@@ -20,9 +20,11 @@ export default function Home() {
 Test boundaries, uncover rare inputs, and strengthen your logic directly inside your development workflow.
           </p>
           <div className="flex gap-4 mt-4">
-    <button className="bg-mauve-600 text-white px-6 py-3 rounded-lg">
+     <Link  href="https://marketplace.visualstudio.com/items?itemName=MeghanaAndhavarapu.edgelab" >
+    <button className="bg-mauve-600 text-white px-6 py-3 rounded-lg hover:cursor-pointer">
       Install Extension
     </button>
+    </Link>
 
     <Link href='/playground'>
     <button className="border border-mauve-600 text-mauve-600 px-6 py-3 rounded-lg hover:cursor-pointer">
@@ -36,7 +38,7 @@ Test boundaries, uncover rare inputs, and strengthen your logic directly inside 
 
      
       <section className="flex-1 bg-gray-100 flex items-center justify-center w-full">
-      <video className="h-[100%] w-[100%]" autoPlay loop muted>
+      <video className="h-full w-full" autoPlay loop muted>
       <source src="\Screen Recording 2026-03-13 172848.mp4" type="video/mp4" />
     </video>
       </section>
